@@ -34,3 +34,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Interactive Physics Lab */
+.lab-intro{color:var(--muted);font-size:12px;line-height:1.7;margin:-4px 0 16px}
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lab-card{padding:18px;min-width:0}
+.lab-card .panel-head{gap:8px;align-items:flex-start}
+.lab-card .panel-head b{font-size:13px;line-height:1.5}
+.lab-control{margin:15px 0}
+.lab-control label{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#bdcce0}
+.lab-control output{font:11px 'DM Mono',monospace;color:var(--cyan);text-align:right}
+.lab-readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.lab-readouts>div{padding:12px;background:#0c1929;border:1px solid var(--line);border-radius:8px}
+.lab-readouts small,.lab-readouts span{display:block;color:var(--muted);font-size:10px}
+.lab-readouts strong{display:inline-block;font:23px 'DM Mono';color:#75e3ed;margin:8px 5px 3px 0}
+.lab-note{font-size:10px;line-height:1.65;color:#8fa1ba;margin:12px 0 0}
+.lab-canvas{width:100%;height:180px;display:block;background:#0c1929;border:1px solid #22334a;border-radius:8px;margin-top:12px}
+.lab-canvas.tall{height:210px}
+.lab-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:9px;color:#a8b8cc}
+.lab-legend .under{color:#ff8d7e}.lab-legend .critical{color:#48d9ee}.lab-legend .over{color:#3ddc97}
+.lab-legend .energy-mech{color:#48d9ee}.lab-legend .energy-diss{color:#ffca75}
+.wave-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.wave-tabs button{padding:8px 11px;font-size:10px}
+.wave-tabs button.active{background:#173b4b;color:#70e5ef;border-color:#347184}
+.seismic-title{font-size:13px;margin:13px 0 4px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}}
