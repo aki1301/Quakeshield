@@ -11,7 +11,7 @@ const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0d1929);
 scene.fog=new THREE.Fog(0x0d1929,22,42);
 const camera=new THREE.PerspectiveCamera(42,1,.1,100);
-camera.position.set(11,9,14);
+camera.position.set(12.5,9.5,15.5);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.shadowMap.enabled=true;
@@ -89,44 +89,68 @@ for(let f=0;f<floors;f++){
 const glassBack=new THREE.Mesh(new THREE.BoxGeometry(4.55,6.55,.025),mat.glass);glassBack.position.set(0,3.42,-1.83);frameGroup.add(glassBack);
 const glassSide=new THREE.Mesh(new THREE.BoxGeometry(.025,6.55,3.65),mat.glass);glassSide.position.set(-2.25,3.42,0);frameGroup.add(glassSide);
 
-// Architectural envelope: translucent curtain wall, window bays, entrance and roof edge.
+// Architectural envelope: a contemporary five-storey glass office tower.
+// The exterior is deliberately detailed as a curtain-wall system rather than a single glass box.
 const facadeGroup=new THREE.Group();building.add(facadeGroup);
-const facadeGlass=new THREE.MeshStandardMaterial({color:0x78c9e8,metalness:.38,roughness:.22,transparent:true,opacity:.42,side:THREE.DoubleSide});
-const mullionMat=new THREE.MeshStandardMaterial({color:0x9fb8c9,metalness:.62,roughness:.3});
-const spandrelMat=new THREE.MeshStandardMaterial({color:0x263f58,metalness:.25,roughness:.55});
-const doorMat=new THREE.MeshStandardMaterial({color:0x17344b,metalness:.35,roughness:.28,transparent:true,opacity:.82});
-// Front elevation windows, floor bands and mullions
+const curtainGlass=new THREE.MeshPhysicalMaterial({color:0x397fa5,metalness:.48,roughness:.16,transparent:true,opacity:.88,side:THREE.DoubleSide,clearcoat:.8,clearcoatRoughness:.12});
+const glassAlt=new THREE.MeshPhysicalMaterial({color:0x183d5b,metalness:.42,roughness:.2,transparent:true,opacity:.94,side:THREE.DoubleSide,clearcoat:.65});
+const mullionMat=new THREE.MeshStandardMaterial({color:0x9eb9c9,metalness:.78,roughness:.24});
+const darkMetal=new THREE.MeshStandardMaterial({color:0x172b3e,metalness:.62,roughness:.32});
+const concreteMat=new THREE.MeshStandardMaterial({color:0x9baab5,metalness:.08,roughness:.84});
+const warmMat=new THREE.MeshStandardMaterial({color:0xc6a77a,metalness:.25,roughness:.45});
+const greenMat=new THREE.MeshStandardMaterial({color:0x347b61,roughness:.82});
+const floorY=(f)=>f*floorH;
+// Ground-level podium and continuous horizontal floor-edge spandrels.
+box(facadeGroup,5.05,.28,4.25,0,.12,0,concreteMat,"Podium plinth","A robust podium visually anchors the office tower at ground level.");
 for(let f=0;f<floors;f++){
- const y=f*floorH+floorH/2;
- for(let ix=0;ix<2;ix++){
-  const x=(ix-.5)*2.15;
-  const pane=new THREE.Mesh(new THREE.BoxGeometry(2.02,1.02,.035),facadeGlass);
-  pane.position.set(x,y,depth/2+.105);facadeGroup.add(pane);
+ const y=f*floorH;
+ // Front and rear curtain-wall bays, separated into individual glazed panels.
+ for(let side of [-1,1]){
+  const z=side*(depth/2+.105);
+  for(let bay=0;bay<4;bay++){
+   const x=-1.65+bay*1.1;
+   const pane=new THREE.Mesh(new THREE.BoxGeometry(1.02,1.02,.045),((f+bay)%3===0)?glassAlt:curtainGlass);
+   pane.position.set(x,y+.72,z);pane.castShadow=true;facadeGroup.add(pane);
+  }
+  box(facadeGroup,4.55,.20,.16,0,y+.12,z,mullionMat,"Horizontal façade band","Horizontal spandrel bands conceal floor edges and visually separate each office level.");
+  for(let x of [-2.2,-1.65,-1.1,-.55,0,.55,1.1,1.65,2.2])
+   box(facadeGroup,.055,1.28,.095,x,y+.72,z,mullionMat,"Curtain-wall mullion","Vertical aluminium mullions hold the glazed curtain-wall panels in this conceptual façade.");
  }
- box(facadeGroup,4.5,.09,.10,0,f*floorH+.04,depth/2+.13,spandrelMat,"Floor-edge façade band","The horizontal façade band visually marks each floor level.");
- for(let x of [-2.2,-1.1,0,1.1,2.2])
-  box(facadeGroup,.045,1.08,.075,x,y,depth/2+.13,mullionMat,"Facade mullion","Slim façade members divide the glazed exterior into window bays.");
- // Right elevation windows
- for(let iz=0;iz<2;iz++){
-  const z=(iz-.5)*1.75;
-  const pane=new THREE.Mesh(new THREE.BoxGeometry(.035,1.02,1.62),facadeGlass);
-  pane.position.set(width/2+.12,y,z);facadeGroup.add(pane);
+ // Left and right elevations.
+ for(let side of [-1,1]){
+  const x=side*(width/2+.105);
+  for(let bay=0;bay<3;bay++){
+   const z=-1.2+bay*1.2;
+   const pane=new THREE.Mesh(new THREE.BoxGeometry(.045,1.02,1.12),((f+bay)%2===0)?curtainGlass:glassAlt);
+   pane.position.set(x,y+.72,z);pane.castShadow=true;facadeGroup.add(pane);
+  }
+  box(facadeGroup,.16,.20,3.75,x,y+.12,0,mullionMat,"Side façade spandrel","A metal spandrel band marks the floor edge on the side elevation.");
+  for(let z of [-1.8,-1.2,-.6,0,.6,1.2,1.8])
+   box(facadeGroup,.095,1.28,.055,x,y+.72,z,mullionMat,"Side curtain-wall mullion","Vertical mullions divide the side curtain wall into glazed bays.");
  }
 }
-// Entrance glazing and canopy
-const entrance=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.05,.045),doorMat);
-entrance.position.set(0,.62,depth/2+.15);facadeGroup.add(entrance);
-box(facadeGroup,1.35,.12,.55,0,1.25,depth/2+.30,mat.beam,"Entrance canopy","A small canopy marks the conceptual main entrance.");
-// Roof parapet
+// Distinctive double-height glazed lobby and framed entrance.
+const lobbyGlass=new THREE.MeshPhysicalMaterial({color:0x78b9ce,metalness:.25,roughness:.12,transparent:true,opacity:.72,side:THREE.DoubleSide});
+const lobby=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.15,.055),lobbyGlass);lobby.position.set(0,.78,depth/2+.19);facadeGroup.add(lobby);
+box(facadeGroup,2.3,.10,.72,0,1.42,depth/2+.36,darkMetal,"Entrance canopy","A projecting metal canopy marks the main entrance to the office building.");
+for(let x of [-1.18,1.18])box(facadeGroup,.10,1.45,.12,x,.78,depth/2+.22,mullionMat,"Entrance portal frame","The entrance portal frames the glazed lobby doors.");
+// Roof slab, parapet, rooftop mechanical penthouse and screened HVAC units.
+box(facadeGroup,5.05,.20,4.25,0,floors*floorH+.10,0,concreteMat,"Roof slab","The roof slab caps the building and supports rooftop service equipment.");
 for(const [w,h,d,x,y,z] of [
- [4.9,.18,.14,0,floors*floorH+.10,depth/2+.02],
- [4.9,.18,.14,0,floors*floorH+.10,-depth/2-.02],
- [.14,.18,3.7,-width/2-.02,floors*floorH+.10,0],
- [.14,.18,3.7,width/2+.02,floors*floorH+.10,0]
-]) box(facadeGroup,w,h,d,x,y,z,mullionMat,"Roof parapet","The roof edge gives the building a finished architectural silhouette.");
-const sideReturn=new THREE.Mesh(new THREE.BoxGeometry(.035,6.45,3.55),facadeGlass);
-sideReturn.position.set(width/2+.11,3.42,0);facadeGroup.add(sideReturn);
-
+ [5.05,.30,.14,0,floors*floorH+.30,depth/2+.02],[5.05,.30,.14,0,floors*floorH+.30,-depth/2-.02],
+ [.14,.30,4.25,-width/2-.02,floors*floorH+.30,0],[.14,.30,4.25,width/2+.02,floors*floorH+.30,0]
+])box(facadeGroup,w,h,d,x,y,z,darkMetal,"Roof parapet","The parapet forms a clean finished edge around the roof.");
+box(facadeGroup,1.45,.68,1.15,.85,floors*floorH+.58,-.35,darkMetal,"Rooftop service penthouse","A small rooftop service enclosure represents lift and building-services equipment.");
+for(let i=0;i<3;i++){
+ const unit=box(facadeGroup,.42,.34,.52,-1.25+i*.48,floors*floorH+.40,-.65,mullionMat,"Rooftop HVAC unit","Rooftop mechanical equipment is commonly screened from the main façade.");
+ box(facadeGroup,.30,.035,.38,-1.25+i*.48,floors*floorH+.59,-.65,darkMetal,"HVAC grille","A simple grille detail represents rooftop ventilation equipment.");
+}
+// Low planting beds and stylized trees at the entrance for architectural scale.
+for(let side of [-1,1]){
+ box(facadeGroup,.55,.22,.62,side*2.95,.02,1.25,greenMat,"Landscape planter","Landscape planters add scale and context to the office entrance.");
+ const trunk=cylinder(facadeGroup,.055,.075,.72,side*2.95,.48,1.25,warmMat,"Tree trunk","A stylized landscape tree beside the entrance.");
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(.42,14,12),new THREE.MeshStandardMaterial({color:0x397d68,roughness:.9}));crown.position.set(side*2.95,.98,1.25);facadeGroup.add(crown);
+}
 // Isolators beneath the superstructure, visible when selected
 for(let x of [-1.8,0,1.8])for(let z of [-1.45,1.45]){
  cylinder(isolatorGroup,.23,.23,.18,x,.43,z,mat.iso,"Base isolator","Base isolators are flexible devices placed between the foundation and superstructure. They can lengthen the structural period and reduce some earthquake demands when properly designed.");
@@ -140,6 +164,7 @@ let architecturalView=true;
 function setViewMode(architectural){
  architecturalView=architectural;
  facadeGroup.visible=architectural;
+ frameGroup.visible=!architectural;
  document.getElementById("view-architectural").classList.toggle("active",architectural);
  document.getElementById("view-structural").classList.toggle("active",!architectural);
  status.textContent=architectural?"ARCHITECTURAL ENVELOPE · CONCEPTUAL MODEL":"EXPOSED STRUCTURAL FRAME · CONCEPTUAL MODEL";
@@ -170,7 +195,7 @@ document.getElementById("earthquake-toggle").addEventListener("click",e=>{
  status.textContent=shaking?"ILLUSTRATIVE GROUND-SHAKING ANIMATION ACTIVE":(isolated?"BASE-ISOLATED CONFIGURATION · CONCEPTUAL":"CONVENTIONAL FIXED-BASE CONFIGURATION · CONCEPTUAL");
 });
 document.getElementById("model-reset").addEventListener("click",()=>{
- shaking=false;building.position.set(0,0,0);building.rotation.set(0,0,0);camera.position.set(11,9,14);controls.target.set(0,3.5,0);controls.update();
+ shaking=false;building.position.set(0,0,0);building.rotation.set(0,0,0);camera.position.set(12.5,9.5,15.5);controls.target.set(0,3.5,0);controls.update();
  document.getElementById("earthquake-toggle").textContent="▶ Start earthquake";status.textContent="MODEL VIEW RESET";
 });
 function animate(){

@@ -89,3 +89,9 @@
 .structural3d-viewmode{display:flex;gap:8px;flex-wrap:wrap}
 .structural3d-viewmode button{font:inherit;font-size:11px}
 .structural3d-viewmode button.active{background:#174153;color:#6fe5f2;border-color:#2d7180}
+
+/* Glass office tower architectural presentation */
+.structural3d-stage{height:600px;background:radial-gradient(ellipse at 50% 32%,#294b68,#0a1422 74%)}
+.structural3d-panel{background:linear-gradient(155deg,rgba(20,39,58,.98),rgba(10,19,32,.98))}
+.structural3d-viewmode button.active{background:#174153;color:#8be7f2;border-color:#3b8b9b}
+@media(max-width:700px){.structural3d-stage{height:430px}}
