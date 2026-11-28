@@ -84,3 +84,8 @@
 .structural3d-info p{margin:0;color:#a8bad0;font-size:11px;line-height:1.65}
 .structural3d-note{margin:12px 2px 2px}
 @media(max-width:700px){.structural3d-stage{height:390px}.structural3d-info{grid-template-columns:1fr}.structural3d-hint{max-width:60%;line-height:1.5}.structural3d-status{font-size:8px}}
+
+/* Architectural / structural display selector */
+.structural3d-viewmode{display:flex;gap:8px;flex-wrap:wrap}
+.structural3d-viewmode button{font:inherit;font-size:11px}
+.structural3d-viewmode button.active{background:#174153;color:#6fe5f2;border-color:#2d7180}

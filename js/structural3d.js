@@ -88,6 +88,45 @@ for(let f=0;f<floors;f++){
 // Simple translucent architectural envelope on back/sides
 const glassBack=new THREE.Mesh(new THREE.BoxGeometry(4.55,6.55,.025),mat.glass);glassBack.position.set(0,3.42,-1.83);frameGroup.add(glassBack);
 const glassSide=new THREE.Mesh(new THREE.BoxGeometry(.025,6.55,3.65),mat.glass);glassSide.position.set(-2.25,3.42,0);frameGroup.add(glassSide);
+
+// Architectural envelope: translucent curtain wall, window bays, entrance and roof edge.
+const facadeGroup=new THREE.Group();building.add(facadeGroup);
+const facadeGlass=new THREE.MeshStandardMaterial({color:0x78c9e8,metalness:.38,roughness:.22,transparent:true,opacity:.42,side:THREE.DoubleSide});
+const mullionMat=new THREE.MeshStandardMaterial({color:0x9fb8c9,metalness:.62,roughness:.3});
+const spandrelMat=new THREE.MeshStandardMaterial({color:0x263f58,metalness:.25,roughness:.55});
+const doorMat=new THREE.MeshStandardMaterial({color:0x17344b,metalness:.35,roughness:.28,transparent:true,opacity:.82});
+// Front elevation windows, floor bands and mullions
+for(let f=0;f<floors;f++){
+ const y=f*floorH+floorH/2;
+ for(let ix=0;ix<2;ix++){
+  const x=(ix-.5)*2.15;
+  const pane=new THREE.Mesh(new THREE.BoxGeometry(2.02,1.02,.035),facadeGlass);
+  pane.position.set(x,y,depth/2+.105);facadeGroup.add(pane);
+ }
+ box(facadeGroup,4.5,.09,.10,0,f*floorH+.04,depth/2+.13,spandrelMat,"Floor-edge façade band","The horizontal façade band visually marks each floor level.");
+ for(let x of [-2.2,-1.1,0,1.1,2.2])
+  box(facadeGroup,.045,1.08,.075,x,y,depth/2+.13,mullionMat,"Facade mullion","Slim façade members divide the glazed exterior into window bays.");
+ // Right elevation windows
+ for(let iz=0;iz<2;iz++){
+  const z=(iz-.5)*1.75;
+  const pane=new THREE.Mesh(new THREE.BoxGeometry(.035,1.02,1.62),facadeGlass);
+  pane.position.set(width/2+.12,y,z);facadeGroup.add(pane);
+ }
+}
+// Entrance glazing and canopy
+const entrance=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.05,.045),doorMat);
+entrance.position.set(0,.62,depth/2+.15);facadeGroup.add(entrance);
+box(facadeGroup,1.35,.12,.55,0,1.25,depth/2+.30,mat.beam,"Entrance canopy","A small canopy marks the conceptual main entrance.");
+// Roof parapet
+for(const [w,h,d,x,y,z] of [
+ [4.9,.18,.14,0,floors*floorH+.10,depth/2+.02],
+ [4.9,.18,.14,0,floors*floorH+.10,-depth/2-.02],
+ [.14,.18,3.7,-width/2-.02,floors*floorH+.10,0],
+ [.14,.18,3.7,width/2+.02,floors*floorH+.10,0]
+]) box(facadeGroup,w,h,d,x,y,z,mullionMat,"Roof parapet","The roof edge gives the building a finished architectural silhouette.");
+const sideReturn=new THREE.Mesh(new THREE.BoxGeometry(.035,6.45,3.55),facadeGlass);
+sideReturn.position.set(width/2+.11,3.42,0);facadeGroup.add(sideReturn);
+
 // Isolators beneath the superstructure, visible when selected
 for(let x of [-1.8,0,1.8])for(let z of [-1.45,1.45]){
  cylinder(isolatorGroup,.23,.23,.18,x,.43,z,mat.iso,"Base isolator","Base isolators are flexible devices placed between the foundation and superstructure. They can lengthen the structural period and reduce some earthquake demands when properly designed.");
@@ -97,6 +136,16 @@ const superstructure=new THREE.Group();building.add(superstructure);
 const isoParts=[];
 frameGroup.children.forEach(o=>{});
 let isolated=false,shaking=false,phase=0;
+let architecturalView=true;
+function setViewMode(architectural){
+ architecturalView=architectural;
+ facadeGroup.visible=architectural;
+ document.getElementById("view-architectural").classList.toggle("active",architectural);
+ document.getElementById("view-structural").classList.toggle("active",!architectural);
+ status.textContent=architectural?"ARCHITECTURAL ENVELOPE · CONCEPTUAL MODEL":"EXPOSED STRUCTURAL FRAME · CONCEPTUAL MODEL";
+}
+document.getElementById("view-architectural").addEventListener("click",()=>setViewMode(true));
+document.getElementById("view-structural").addEventListener("click",()=>setViewMode(false));
 function setMode(iso){
  isolated=iso;
  isolatorGroup.visible=iso;
@@ -134,5 +183,5 @@ function animate(){
  }else{building.position.x+=(0-building.position.x)*.12;building.rotation.z*=.88;building.rotation.x*=.88;}
  controls.update();renderer.render(scene,camera);
 }
-setMode(false);animate();
+setViewMode(true);setMode(false);animate();
 })();
