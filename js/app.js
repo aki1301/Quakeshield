@@ -17,6 +17,17 @@ function paintMetrics(s){
  $("iso-disp").textContent=fmt(s.iso.maxDisp*100);
  $("conv-acc").textContent=fmt(s.conv.peakAcc);
  $("iso-acc").textContent=fmt(s.iso.peakAcc);
+   const dispReduction = s.conv.maxDisp > 0
+    ? (1 - s.iso.maxDisp / s.conv.maxDisp) * 100 : NaN;
+
+  const accReduction = s.conv.peakAcc > 0
+    ? (1 - s.iso.peakAcc / s.conv.peakAcc) * 100 : NaN;
+
+  $("disp-reduction").textContent =
+    Number.isFinite(dispReduction) ? fmt(dispReduction, 1) + "%" : "—";
+
+  $("acc-reduction").textContent =
+    Number.isFinite(accReduction) ? fmt(accReduction, 1) + "%" : "—";
 }
 function summary(s){return {convMaxDisp:s.conv.maxDisp,isoMaxDisp:s.iso.maxDisp,convPeakAcc:s.conv.peakAcc,isoPeakAcc:s.iso.peakAcc}}
 function animateBuildings(s){
