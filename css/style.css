@@ -60,3 +60,27 @@
 .wave-tabs button.active{background:#173b4b;color:#70e5ef;border-color:#347184}
 .seismic-title{font-size:13px;margin:13px 0 4px}
 @media(max-width:900px){.lab-grid{grid-template-columns:1fr}}
+
+
+/* QuakeShield interactive 3D structural model */
+.structural3d-panel{padding:16px}
+.structural3d-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.structural3d-mode,.structural3d-actions{display:flex;gap:8px;flex-wrap:wrap}
+.structural3d-toolbar button{font:inherit;font-size:11px}
+.structural3d-mode button.active{background:#174153;color:#6fe5f2;border-color:#2d7180}
+.structural3d-stage{height:520px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:radial-gradient(ellipse at 50% 35%,#1c3550,#0b1525 72%)}
+#structural3d-view{position:absolute;inset:0}
+#structural3d-view canvas{display:block;width:100%;height:100%;outline:none}
+.structural3d-hint,.structural3d-status{position:absolute;z-index:1;bottom:12px;padding:7px 10px;border:1px solid #36506b;background:#0b1525d9;border-radius:5px;color:#a9bdd2;font:9px 'DM Mono',monospace;pointer-events:none}
+.structural3d-hint{left:12px}
+.structural3d-status{right:12px;color:#69e4c1}
+.structural3d-legend{display:flex;gap:17px;flex-wrap:wrap;padding:14px 2px;color:#a9bad0;font-size:10px}
+.structural3d-legend span{display:flex;align-items:center;gap:6px}
+.structural3d-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.legend-column{background:#48d9ee}.legend-beam{background:#8ab5d8}.legend-brace{background:#ffca75}.legend-slab{background:#607a98}.legend-isolator{background:#3ddc97}
+.structural3d-info{display:grid;grid-template-columns:minmax(150px,.35fr) 1fr;gap:16px;padding:13px;border:1px solid var(--line);border-radius:8px;background:#0d1929}
+.structural3d-info small{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:1px;margin-bottom:7px}
+.structural3d-info strong{font-size:13px;color:var(--cyan)}
+.structural3d-info p{margin:0;color:#a8bad0;font-size:11px;line-height:1.65}
+.structural3d-note{margin:12px 2px 2px}
+@media(max-width:700px){.structural3d-stage{height:390px}.structural3d-info{grid-template-columns:1fr}.structural3d-hint{max-width:60%;line-height:1.5}.structural3d-status{font-size:8px}}
