@@ -1,6 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>QuakeShield | Structural Simulation Lab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body><div class="shell"><aside class="sidebar"><div class="brand"><b class="mark">Q</b><div><strong>QUAKESHIELD</strong><small>STRUCTURAL LAB</small></div></div><small class="side-label">WORKSPACE</small><nav><a class="active" href="#overview">◫ Overview</a><a href="#simulation">⌁ Live simulation</a><a href="#analytics">▥ Analytics</a><a href="#comparison">⇄ Comparison</a><a href="#physics-lab">⚗ Interactive lab</a><a href="#structural-3d">▦ 3D structural model</a><a href="#physics">∑ Physics concepts</a><a href="#history">◷ Run history</a></nav><div class="side-status"><i></i><span><b>Simulation engine ready</b><small>Local model · v1.0</small></span></div></aside><main><header class="topbar"><div><small class="eyebrow">ENGINEERING / EARTHQUAKE RESPONSE</small><h1>Structural dynamics dashboard</h1></div><span class="online">● SYSTEM ONLINE</span></header>
 <section id="overview" class="hero"><div><small class="eyebrow cyan">QUAKESHIELD SIMULATION ENVIRONMENT</small><h2>Understand the motion.<br><em>Design for resilience.</em></h2><p>Explore how conventional and base-isolated building models respond to the same earthquake ground motion.</p><a class="primary" href="#simulation">Launch simulation ↗</a></div><div class="hero-graphic"><div class="skyline"><i></i><i></i><i></i><i></i><i></i></div><span>STRUCTURAL RESPONSE / 02 MODELS</span></div></section>
-<div class="section-title"><div><small class="eyebrow">CONTROL CENTER</small><h2>Simulation controls</h2></div><small>Adjust parameters, then run the model</small></div><section id="simulation" class="controls-grid"><article class="panel controls"><div class="panel-head"><b>⚙ Earthquake parameters</b><small class="tag">INPUT</small></div><div class="slider-group"><label>Earthquake intensity <output id="intensity-value">6.5</output></label><input id="intensity" type="range" min="3" max="9" step=".1" value="6.5"><small>3.0 · Low <span>9.0 · Extreme</span></small></div><div class="slider-group"><label>Peak ground acceleration <output id="pga-value">0.35 g</output></label><input id="pga" type="range" min=".05" max="1" step=".01" value=".35"><small>0.05 g <span>1.00 g</span></small></div><div class="slider-group"><label>Motion duration <output id="duration-value">20 s</output></label><input id="duration" type="range" min="8" max="40" step="1" value="20"><small>8 seconds <span>40 seconds</span></small></div><div class="button-row"><button id="run-btn" class="primary">▶ Run simulation</button><button id="reset-btn" class="secondary">↺ Reset</button></div><p class="note">Illustrative synthetic ground motion. Results are model outputs, not a building-safety certification.</p></article>
+<div class="section-title"><div><small class="eyebrow">CONTROL CENTER</small><h2>Simulation controls</h2></div><small>Adjust parameters, then run the model</small></div><section id="simulation" class="controls-grid"><article class="panel controls"><div class="panel-head"><b>⚙ Earthquake parameters</b><small class="tag">INPUT</small></div><div class="preset-bar">
+  <span class="preset-label">Presets:</span>
+  <button type="button" class="preset-btn" data-preset="kobe">1995 Kobe</button>
+  <button type="button" class="preset-btn" data-preset="bhuj">2001 Bhuj</button>
+  <button type="button" class="preset-btn" data-preset="tohoku">2011 Tohoku</button>
+</div><div class="slider-group"><label>Earthquake intensity <output id="intensity-value">6.5</output></label><input id="intensity" type="range" min="3" max="9" step=".1" value="6.5"><small>3.0 · Low <span>9.0 · Extreme</span></small></div><div class="slider-group"><label>Peak ground acceleration <output id="pga-value">0.35 g</output></label><input id="pga" type="range" min=".05" max="1" step=".01" value=".35"><small>0.05 g <span>1.00 g</span></small></div><div class="slider-group"><label>Motion duration <output id="duration-value">20 s</output></label><input id="duration" type="range" min="8" max="40" step="1" value="20"><small>8 seconds <span>40 seconds</span></small></div><div class="button-row"><button id="run-btn" class="primary">▶ Run simulation</button><button id="reset-btn" class="secondary">↺ Reset</button></div><p class="note">Illustrative synthetic ground motion. Results are model outputs, not a building-safety certification.</p></article>
 <article class="panel viz"><div class="panel-head"><b>⌁ Live structural response</b><small id="run-status" class="tag">READY</small></div><div class="legend"><span>● Conventional</span><span>● Base-isolated</span><span>● Ground</span></div><div class="scene"><div class="grid-bg"></div><div class="floor"></div><div id="conv-model" class="building conv"><small>CONVENTIONAL</small><div class="tower"></div><div class="base"></div></div><div id="iso-model" class="building iso"><small>BASE ISOLATED</small><div class="tower"></div><div class="isolators"><i></i><i></i><i></i></div><div class="base"></div></div><span class="scene-note">ANIMATED RESPONSE · NOT TO SCALE</span></div><div class="timeline"><span id="elapsed">00.0 s</span><div><i id="progress"></i></div><span id="total-time">20.0 s</span></div></article></section>
 <section class="metrics"><div><small>CONVENTIONAL · MAX DISPLACEMENT</small><strong id="conv-disp">—</strong><span>Relative movement (cm)</span></div><div><small>ISOLATED · MAX DISPLACEMENT</small><strong id="iso-disp">—</strong><span>Relative movement (cm)</span></div><div><small>CONVENTIONAL · PEAK ACCELERATION</small><strong id="conv-acc">—</strong><span>Absolute acceleration (m/s²)</span></div><div><small>ISOLATED · PEAK ACCELERATION</small><strong id="iso-acc">—</strong><span>Absolute acceleration (m/s²)</span></div></section>
 </section>
@@ -112,8 +117,47 @@
   <p class="lab-note structural3d-note">Educational visualization only. The earthquake animation is illustrative and is not coupled to the numerical dashboard solver. The model is not a construction design or safety assessment.</p>
 </section>
 
-<div id="physics" class="section-title"><div><small class="eyebrow">THE SCIENCE</small><h2>Physics behind the simulation</h2></div></div><section class="concepts"><article class="panel"><small>01</small><h3>Inertia</h3><p>A building tends to resist changes in its state of motion. When the ground moves, the structure responds because of its inertia.</p></article><article class="panel"><small>02</small><h3>Natural frequency</h3><p>Every structure has a natural frequency. When earthquake motion contains similar frequencies, the response can become larger.</p></article><article class="panel"><small>03</small><h3>Damping</h3><p>Damping dissipates vibration energy and reduces oscillation over time. The model represents it using a viscous damping term.</p></article><article class="panel"><small>04</small><h3>Base isolation</h3><p>Flexible isolators separate much of the building's motion from the ground, lengthening the vibration period and reducing transmitted acceleration in this idealized comparison.</p></article></section><article class="panel equation"><div><small class="eyebrow">MATHEMATICAL MODEL</small><h3>Single-degree-of-freedom oscillator</h3><p>A simplified lateral vibration model for each building.</p></div><strong>m ẍ + c ẋ + kx = −m a<sub>g</sub>(t)</strong><small>m: mass　 c: damping　 k: stiffness　 a<sub>g</sub>: ground acceleration</small></article>
-<div id="history" class="section-title"><div><small class="eyebrow">SAVED LOCALLY</small><h2>Simulation history</h2></div><button id="clear-history" class="text-button">Clear history</button></div><article class="panel history"><div id="history-list" class="empty">No completed simulations yet. Run a simulation to create your first record.</div></article><footer>QUAKESHIELD · STRUCTURAL SIMULATION LAB <span>Educational prototype · Simplified numerical model</span></footer></main></div>
+<div id="physics" class="section-title"><div><small class="eyebrow">THE SCIENCE</small><h2>Physics behind the simulation</h2></div></div><section class="concepts"><article class="panel"><small>01</small><h3>Inertia</h3><p>A building tends to resist changes in its state of motion. When the ground moves, the structure responds because of its inertia.</p></article><article class="panel"><small>02</small><h3>Natural frequency</h3><p>Every structure has a natural frequency. When earthquake motion contains similar frequencies, the response can become larger.</p></article><article class="panel"><small>03</small><h3>Damping</h3><p>Damping dissipates vibration energy and reduces oscillation over time. The model represents it using a viscous damping term.</p></article><article class="panel"><small>04</small><h3>Base isolation</h3><p>Flexible isolators separate much of the building's motion from the ground, lengthening the vibration period and reducing transmitted acceleration in this idealized comparison.</p></article></section><article class="panel equation"><div><small class="eyebrow">MATHEMATICAL MODEL</small><h3>Single-degree-of-freedom oscillator</h3><p>A simplified lateral vibration model for each building.</p></div><strong>m ẍ + c ẋ + kx = −m a<sub>g</sub>(t)</strong><small>m: mass　 c: damping　 k: stiffness　 a<sub>g</sub>: ground acceleration</small></article><div id="case-studies" class="section-title">
+  <div><small class="eyebrow">REAL-WORLD ENGINEERING</small><h2>Seismic resilience in practice</h2></div>
+</div>
+<section class="case-grid">
+  <article class="panel case-card">
+    <span class="case-tag">Tuned Mass Damper</span>
+    <h3>Taipei 101 · Taiwan</h3>
+    <p>Suspends a 660-tonne steel pendulum between floors 87 and 92. During strong earthquakes or typhoons, the sphere swings out of phase with the tower, cutting peak lateral sway by up to 40%.</p>
+  </article>
+  <article class="panel case-card">
+    <span class="case-tag">Base Isolation</span>
+    <h3>Apple Park · California</h3>
+    <p>Rests on 692 giant steel triple-pendulum isolators. Instead of rigidly transferring ground acceleration into the superstructure, the building can shift up to 1.2 m horizontally while keeping interior floors stable.</p>
+  </article>
+  <article class="panel case-card">
+    <span class="case-tag">Braced Tapered Frame</span>
+    <h3>Transamerica Pyramid · San Francisco</h3>
+    <p>Combines a deep steel-and-concrete mat foundation with exterior diagonal trusses. Its tapered profile lowers the center of gravity and survived the 1989 Loma Prieta earthquake (M 6.9) without structural damage.</p>
+  </article>
+</section><div id="history" class="section-title">
+  <div><small class="eyebrow">SAVED LOCALLY</small><h2>Simulation history</h2></div>
+  <div class="history-actions">
+    <button id="export-csv" class="text-button" type="button">⬇ Download CSV</button>
+    <button id="clear-history" class="text-button" type="button">Clear history</button>
+  </div>
+</div>
+<article class="panel history"><div id="history-list" class="empty">No completed simulations yet. Run a simulation to create your first record.</div></article>
+<footer class="academic-footer">
+  <div>
+    <strong>QUAKESHIELD · STRUCTURAL SIMULATION LAB</strong>
+    <p>Physics Project: Earthquake-Resistant Buildings · Created by [Your Name]</p>
+  </div>
+  <div>
+    <strong>REFERENCES</strong>
+    <p>
+      <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS Earthquake Hazards</a> ·
+      <a href="https://www.fema.gov/emergency-managers/risk-management/earthquake" target="_blank" rel="noopener">FEMA NEHRP Guidelines</a> ·
+      A. K. Chopra, <em>Dynamics of Structures</em>
+    </p>
+  </div>
+</footer></main></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"
 onerror="this.onerror=null;this.src='vendor/chart.umd.min.js'"></script><script src="js/physics.js"></script><script src="js/charts.js"></script><script src="js/storage.js"></script><script src="js/app.js"></script><script src="js/lab.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
