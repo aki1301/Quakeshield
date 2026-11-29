@@ -201,11 +201,20 @@ document.getElementById("model-reset").addEventListener("click",()=>{
 function animate(){
  requestAnimationFrame(animate);
  const dt=.016;
- if(shaking){phase+=dt*13;const groundX=Math.sin(phase)*.16+Math.sin(phase*2.1)*.045;
-  building.position.x=groundX*(isolated?.42:1);
-  building.rotation.z=Math.sin(phase*.72)*(isolated?.012:.032);
-  building.rotation.x=Math.cos(phase*.61)*(isolated?.008:.018);
- }else{building.position.x+=(0-building.position.x)*.12;building.rotation.z*=.88;building.rotation.x*=.88;}
+ if(shaking){
+  const st=window.quakeDashboardState||{pga:0.35,intensity:6.5};
+  const scale=Math.min(2.6,Math.max(0.25,st.pga/0.35));
+  const speed=10+(st.intensity-3)*1.1;
+  phase+=dt*speed;
+  const groundX=(Math.sin(phase)*.14+Math.sin(phase*2.1)*.04)*scale;
+  building.position.x=groundX*(isolated?.38:1);
+  building.rotation.z=Math.sin(phase*.72)*(isolated?.010:.028)*scale;
+  building.rotation.x=Math.cos(phase*.61)*(isolated?.006:.015)*scale;
+  status.textContent=`SHAKING · SYNCED TO ${st.pga.toFixed(2)} g PGA (M ${st.intensity.toFixed(1)})`;
+ }else{
+  building.position.x+=(0-building.position.x)*.12;
+  building.rotation.z*=.88;building.rotation.x*=.88;
+ }
  controls.update();renderer.render(scene,camera);
 }
 setViewMode(true);setMode(false);animate();
