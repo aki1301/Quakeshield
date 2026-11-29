@@ -9,6 +9,7 @@ function updateLabels(){
  $("pga-value").textContent=Number(controls.pga.value).toFixed(2)+" g";
  $("duration-value").textContent=controls.duration.value+" s";
  $("total-time").textContent=Number(controls.duration.value).toFixed(1)+" s";
+ window.quakeDashboardState={intensity:Number(controls.intensity.value),pga:Number(controls.pga.value),duration:Number(controls.duration.value)};
 }
 Object.values(controls).forEach(el=>el.addEventListener("input",updateLabels));
 function fmt(n,d=2){return Number.isFinite(n)?n.toFixed(d):"—"}
@@ -93,4 +94,30 @@ $("reset-btn").addEventListener("click",reset);
 $("clear-history").addEventListener("click",()=>{if(confirm("Clear all saved simulation history in this browser?")){QuakeStore.clear();renderHistory();}});
 window.addEventListener("resize",()=>QuakeCharts.resize());
 updateLabels();QuakeCharts.init();QuakeCharts.render(null,null);renderHistory();
+const PRESETS={
+ kobe:{intensity:6.9,pga:0.82,duration:20},
+ bhuj:{intensity:7.7,pga:0.38,duration:30},
+ tohoku:{intensity:9.0,pga:0.95,duration:40}
+};
+document.querySelectorAll(".preset-btn").forEach(btn=>btn.addEventListener("click",()=>{
+ const p=PRESETS[btn.dataset.preset];if(!p)return;
+ controls.intensity.value=p.intensity;controls.pga.value=p.pga;controls.duration.value=p.duration;
+ document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ updateLabels();run();
+}));
+
+$("export-csv")?.addEventListener("click",()=>{
+ const runs=QuakeStore.load();
+ if(!runs.length){alert("Run at least one simulation before exporting.");return;}
+ const headers=["Saved At","Intensity","PGA (g)","Duration (s)","Conv Max Disp (cm)","Iso Max Disp (cm)","Conv Peak Acc (m/s2)","Iso Peak Acc (m/s2)"];
+ const rows=runs.map(r=>[
+  r.savedAt,fmt(r.intensity,1),fmt(r.pga,2),r.duration,
+  fmt(r.convMaxDisp*100,2),fmt(r.isoMaxDisp*100,2),fmt(r.convPeakAcc,2),fmt(r.isoPeakAcc,2)
+ ]);
+ const csv=[headers,...rows].map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
+ const a=document.createElement("a");a.href=url;a.download=`quakeshield-runs-${new Date().toISOString().slice(0,10)}.csv`;
+ document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+});
 })();
