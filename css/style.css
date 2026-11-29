@@ -94,4 +94,25 @@
 .structural3d-stage{height:600px;background:radial-gradient(ellipse at 50% 32%,#294b68,#0a1422 74%)}
 .structural3d-panel{background:linear-gradient(155deg,rgba(20,39,58,.98),rgba(10,19,32,.98))}
 .structural3d-viewmode button.active{background:#174153;color:#8be7f2;border-color:#3b8b9b}
-@media(max-width:700px){.structural3d-stage{height:430px}}
+@media(max-width:700px){.structural3d-stage{height:430px}}/* Historical Earthquake Presets */
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:-4px 0 18px}
+.preset-label{font:9px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.preset-btn{padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#17263a;color:#c2d1e4;font:10px 'DM Mono',monospace;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.preset-btn:hover,.preset-btn.active{background:#173b4b;color:#70e5ef;border-color:#347184}
+
+/* Real-World Case Studies */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.case-card{padding:18px}
+.case-tag{display:inline-block;font:9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px;color:var(--cyan);background:#122b3d;border:1px solid #245066;padding:4px 8px;border-radius:999px}
+.case-card h3{font-size:14px;margin:13px 0 8px}
+.case-card p{font-size:11px;line-height:1.7;color:#91a4bd;margin:0}
+@media(max-width:900px){.case-grid{grid-template-columns:1fr}}
+
+/* History Actions & Academic Footer */
+.history-actions{display:flex;gap:8px;align-items:center}
+#export-csv{color:#70e5ef;border-color:#2a5568}
+.academic-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:32px 0 8px;padding-top:18px;border-top:1px solid var(--line);font:10px 'DM Mono',monospace;color:#71849d;letter-spacing:.4px}
+.academic-footer strong{display:block;color:var(--text);margin-bottom:5px;letter-spacing:1px}
+.academic-footer p{margin:0;line-height:1.6}
+.academic-footer a{color:var(--cyan);text-decoration:none}
+.academic-footer a:hover{text-decoration:underline}
